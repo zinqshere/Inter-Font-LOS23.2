@@ -1,0 +1,6 @@
+id=inter_los23_pong
+name=Inter Font (LineageOS 23.2)
+version=v1.0.2
+versionCode=102
+author=Custom Build (Inter v4.1 by Rasmus Andersson)
+description=Systemless Inter v4.1 variable font (upright + true humanist italic, optical sizing) built from scratch for Nothing Phone (2) running LineageOS 23.2 (Android 16 QPR2) with KernelSU Next. Patches font_fallback.xml, fonts.xml, and product fonts_customization.xml cleanly without touching serif, monospace, emoji, or non-Latin scripts.
