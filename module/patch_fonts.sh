@@ -133,7 +133,7 @@ patch_xml() {
     }
 
     function flush_font(    i, has_ital_axis, has_opsz, has_wght, out_n, out_t, out_v, eff_weight, eff_style, eff_sup, out_file, t, v, raw_n, raw_t, raw_v) {
-      if (!is_target_file(f_file) && !(mode == "customization" && (f_file == "InterVariable.ttf" || f_file == "InterVariable-Italic.ttf"))) {
+      if (!is_target_file(f_file) && !(mode == "customization" && (f_file == "InterVariable.ttf" || f_file == "InterVariable-Italic.ttf" || f_file == "InterClock.ttf"))) {
         for (i = 1; i <= raw_count; i++) print raw_lines[i]
         return
       }
@@ -176,7 +176,7 @@ patch_xml() {
       }
 
       # In customization XML, clock families have no weight/style and only ROND=100.
-      # Map them to InterVariable.ttf with continuous wght (opsz pinned to 14 inside TTF).
+      # Map them to InterVariable.ttf with continuous wght (reverted from InterClock.ttf).
       if (mode == "customization" && (fam_name == "google-sans-clock" || fam_name == "google-sans-flex-clock")) {
         out_n = 0
         emit_font_entry(f_indent, "400", "normal", "wght", f_fallback, "InterVariable.ttf", out_n, out_t, out_v)
