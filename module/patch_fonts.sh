@@ -102,11 +102,9 @@ patch_xml() {
       return 0
     }
 
-    function clamp_opsz(val,    num) {
-      num = val + 0
-      if (num < 14.0) return "14.0"
-      if (num > 32.0) return "32.0"
-      return val
+    function clamp_opsz(val) {
+      # Pin optical size to 14.0 to match Inter Text x-height (1118) and widths everywhere.
+      return "14.0"
     }
 
     function extract_indent(line) {
@@ -135,7 +133,7 @@ patch_xml() {
     }
 
     function flush_font(    i, has_ital_axis, has_opsz, has_wght, out_n, out_t, out_v, eff_weight, eff_style, eff_sup, out_file, t, v, raw_n, raw_t, raw_v) {
-      if (!is_target_file(f_file) && !(mode == "customization" && fam_name == "google-sans-flex" && (f_file == "InterVariable.ttf" || f_file == "InterVariable-Italic.ttf"))) {
+      if (!is_target_file(f_file) && !(mode == "customization" && (f_file == "InterVariable.ttf" || f_file == "InterVariable-Italic.ttf"))) {
         for (i = 1; i <= raw_count; i++) print raw_lines[i]
         return
       }
@@ -159,15 +157,13 @@ patch_xml() {
           out_t[out_n] = "wght"
           out_v[out_n] = v
         } else if (t == "opsz") {
+          # Omit opsz axis when pinned inside InterVariable.ttf (opsz=14).
           has_opsz = 1
-          out_n++
-          out_t[out_n] = "opsz"
-          out_v[out_n] = clamp_opsz(v)
         } else if (t == "slnt") {
           # GoogleSansFlex encodes italic via slnt=-10; Inter uses a dedicated italic file.
           if ((v + 0) < 0) eff_style = "italic"
         }
-        # Drop unsupported axes: ital, wdth, GRAD, ROND, etc.
+        # Drop unsupported axes: ital, wdth, GRAD, ROND, opsz (pinned to 14), etc.
       }
 
       # In fallback XML, split variable fonts that originally used the ital axis into
@@ -180,11 +176,9 @@ patch_xml() {
       }
 
       # In customization XML, clock families have no weight/style and only ROND=100.
-      # Map them to InterVariable.ttf with continuous wght + Display optical size (32.0).
+      # Map them to InterVariable.ttf with continuous wght (opsz pinned to 14 inside TTF).
       if (mode == "customization" && (fam_name == "google-sans-clock" || fam_name == "google-sans-flex-clock")) {
-        out_n = 1
-        out_t[1] = "opsz"
-        out_v[1] = "32.0"
+        out_n = 0
         emit_font_entry(f_indent, "400", "normal", "wght", f_fallback, "InterVariable.ttf", out_n, out_t, out_v)
         return
       }

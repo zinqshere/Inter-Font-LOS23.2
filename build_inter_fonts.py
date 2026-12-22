@@ -21,6 +21,7 @@ import time
 from pathlib import Path
 
 from fontTools.ttLib import TTFont
+from fontTools.varLib.instancer import instantiateVariableFont
 
 
 def sha256_file(path: Path) -> str:
@@ -136,6 +137,7 @@ def build_font(
     is_italic: bool,
     metrics_mode: str,
     expect_variable: bool,
+    pin_opsz: float | None = 14.0,
 ) -> dict[str, object]:
     font = TTFont(src_path, recalcTimestamp=False)
 
@@ -146,9 +148,17 @@ def build_font(
     if expect_variable:
         if "fvar" not in font or "STAT" not in font:
             raise ValueError(f"{src_path.name}: expected variable font with fvar+STAT")
+        src_axes = {a.axisTag: (a.minValue, a.defaultValue, a.maxValue) for a in font["fvar"].axes}
+        if "wght" not in src_axes or "opsz" not in src_axes:
+            raise ValueError(f"{src_path.name}: expected wght and opsz axes, got {src_axes}")
+        if pin_opsz is not None:
+            font = instantiateVariableFont(
+                font,
+                {"opsz": float(pin_opsz)},
+                inplace=False,
+                updateFontNames=False,
+            )
         axes = {a.axisTag: (a.minValue, a.defaultValue, a.maxValue) for a in font["fvar"].axes}
-        if "wght" not in axes or "opsz" not in axes:
-            raise ValueError(f"{src_path.name}: expected wght and opsz axes, got {axes}")
     else:
         if "fvar" in font:
             raise ValueError(f"{src_path.name}: expected static font without fvar")
@@ -210,7 +220,16 @@ def main() -> None:
         default="inter",
         help="Vertical metrics profile (default: inter)",
     )
+    parser.add_argument(
+        "--pin-opsz",
+        default="14",
+        help="Pin optical size axis (14..32) to lock x-height/width across all sizes, or 'none' to keep variable opsz (default: 14)",
+    )
     args = parser.parse_args()
+
+    pin_opsz = None if str(args.pin_opsz).lower() == "none" else float(args.pin_opsz)
+    if pin_opsz is not None and not (14.0 <= pin_opsz <= 32.0):
+        raise ValueError(f"--pin-opsz must be between 14 and 32 (or 'none'), got {args.pin_opsz}")
 
     if args.out_dir.exists():
         shutil.rmtree(args.out_dir)
@@ -237,7 +256,8 @@ def main() -> None:
         ),
     ]
 
-    print(f"Building Inter v4.1 fonts for LineageOS 23.2 (metrics={args.metrics})")
+    opsz_label = "variable (14..32)" if pin_opsz is None else f"pinned {pin_opsz:g}"
+    print(f"Building Inter v4.1 fonts for LineageOS 23.2 (metrics={args.metrics}, opsz={opsz_label})")
     for src, dst, is_italic, expect_var in targets:
         if not src.exists():
             raise FileNotFoundError(f"Missing source font: {src}")
@@ -247,6 +267,7 @@ def main() -> None:
             is_italic=is_italic,
             metrics_mode=args.metrics,
             expect_variable=expect_var,
+            pin_opsz=pin_opsz,
         )
         print(
             f"  OK {info['file']:25s} {info['bytes']:>9,} B  "
