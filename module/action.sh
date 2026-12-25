@@ -2,7 +2,7 @@
 # KernelSU Next Action button: prints active status and checks font mounts.
 MODDIR="${0%/*}"
 
-echo "=== Inter v4.1 (LineageOS 23.2) ==="
+echo "=== Inter v1.0.8 (LineageOS 23.2) ==="
 echo "Module dir: $MODDIR"
 
 for p in \
