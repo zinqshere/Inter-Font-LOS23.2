@@ -1,6 +1,6 @@
 id=inter_los23_pong
 name=Inter Font (LineageOS 23.2)
-version=v1.0.6
-versionCode=106
+version=v1.0.8
+versionCode=108
 author=Custom Build (Inter v4.1 by Rasmus Andersson)
-description=Systemless Inter v4.1 variable font (opsz=14, slightly rounded corners, softer Bold 700->620 and ExtraBold 800->680 via avar) for LineageOS 23.2 on Nothing Phone (2) with KernelSU Next. Lockscreen clock reverted to standard InterVariable.ttf.
+description=Systemless Inter variable fonts; preserves stock LineageOS lockscreen clock font. Corrected weight mapping (700->620, 800->680); wght-only fonts without opsz axis. Android 16 / LineageOS 23.2; KernelSU Next compatible.
