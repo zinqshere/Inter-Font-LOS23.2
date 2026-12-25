@@ -2,9 +2,9 @@
 
 Systemless **Inter v4.1** variable font module built from scratch for **Nothing Phone (2) (`Pong`)** running **LineageOS 23.2 (Android 16 QPR2)** with **KernelSU Next**.
 
-## What's included (`v1.0.6`)
+## What's included (`v1.0.8 source`)
 
-- **`Inter-LOS23.2-KSU-Next.zip`** (`v1.0.6`, `2.6 MB`, SHA-256 `ee4ca1564fd063adf3c65a041e4762c149c3fa1137acf8000f261f1c45c54591`) — ready-to-flash KernelSU Next module.
+- The v1.0.8 source is committed under `module/`. This source-only update does not publish a binary ZIP.
 - **`dist/`** — standalone tuned Inter v4.1 font binaries:
   - `InterVariable.ttf` — upright variable (`wght 100..900`, `opsz=14`, `r=32` rounded corners, softened bold `700→620` / `800→680`) — SHA-256 `d0c7ca6ce148e25807d15c9a54398dd957ae5ec046e321b97b80656a949f752f`
   - `InterVariable-Italic.ttf` — humanist italic variable (`wght 100..900`, `opsz=14`, `r=32` rounded corners, softened bold `700→620` / `800→680`) — SHA-256 `e7734d311bce7f998804ca150296ce13609a6f839d571b73d7883629a83097fc`
@@ -16,7 +16,7 @@ Systemless **Inter v4.1** variable font module built from scratch for **Nothing 
 
 ## Key features & LineageOS 23.2 fixes
 
-1. **Covers `/product/fonts/` + `fonts_customization.xml`:** `Pong` inherits `common_mobile_full.mk` with the static `FontGoogleSansFlexOverlay`, so SystemUI, Settings, Launcher, lockscreen clock, and Material 3 Expressive typography use `GoogleSansFlex-Regular.ttf` in addition to `Roboto-Regular.ttf` / `RobotoFlex-Regular.ttf`.
+1. **Preserves the stock lockscreen clock:** `google-sans-clock` and `google-sans-flex-clock` families are passed through unchanged in `fonts_customization.xml`; the module does not redirect them to Inter.
 2. **Split upright & italic variable fonts:** `patch_fonts.sh` rewrites `font_fallback.xml`, `fonts.xml`, and `fonts_customization.xml` at install time so upright entries use `InterVariable.ttf`, italic/`slnt=-10` entries use `InterVariable-Italic.ttf`, and unsupported axes (`GRAD`, `ROND`, `wdth`, `slnt`, `opsz`) are dropped.
 3. **Consistent Inter Text `opsz=14` x-height and width:** Pins `opsz` to `14` directly inside `InterVariable.ttf` and `InterVariable-Italic.ttf` (keeping full continuous `wght 100..900`) so `x-height` (`1118`), `cap-height` (`1490`), line height (`1984 / -494 / 0`), and glyph widths match Inter v4.1 static Text cuts everywhere.
 4. **Softer UI Bold (`avar` curve):** Gently softens `600` (`-5.8%`), `700` (`→620`, `-10.1%`), and `800` (`→680`, `-15.5%`) while leaving `100–500` (including Regular `400` and Medium `500`) untouched.
@@ -46,3 +46,11 @@ python3 build_inter_fonts.py --src-dir /path/to/inter-4.1 --out-dir dist --metri
 ## License
 
 Inter is licensed under the SIL Open Font License 1.1 — see [LICENSE-Inter.txt](LICENSE-Inter.txt).
+
+
+## v1.0.8 source changes
+
+- Preserves the original LineageOS `google-sans-clock` and `google-sans-flex-clock` family definitions verbatim in the customization XML.
+- Removes the clock-family rewrite to `InterVariable.ttf`; the lockscreen clock remains on the ROM-provided font.
+- Updates module metadata and installer / Action version labels to v1.0.8.
+- This is a source-only update; no binary ZIP is published by this commit.
