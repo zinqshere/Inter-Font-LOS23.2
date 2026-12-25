@@ -1,10 +1,10 @@
 #!/system/bin/sh
-# KernelSU Next / Magisk installer for Inter v4.1 (LineageOS 23.2 / Nothing Phone 2)
+# KernelSU Next / Magisk installer for Inter v1.0.8 (LineageOS 23.2 / Nothing Phone 2)
 
 SKIPUNZIP=0
 
 ui_print "********************************************"
-ui_print "  Inter v4.1 Font Module (Built from Scratch)"
+ui_print "  Inter Font Module v1.0.8"
 ui_print "  Target: Nothing Phone (2) / LineageOS 23.2"
 ui_print "********************************************"
 
@@ -58,6 +58,6 @@ fi
 # Clean up any stray temp files
 rm -f "$MODPATH/system/etc/"*.tmp "$MODPATH/system/product/etc/"*.tmp
 
-ui_print "- Done! Reboot to apply Inter v4.1."
+ui_print "- Installation files prepared. Reboot to apply Inter v1.0.8."
 ui_print "- Tip: After a LineageOS OTA, re-flash this ZIP so"
 ui_print "  any updated system/product font XMLs are re-synced."
