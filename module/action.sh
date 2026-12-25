@@ -40,12 +40,12 @@ if [ -f "$CLOCK_XML" ]; then
         seen[tag] = 1
         print "  [" tag "]"
         print
-        if (/<\/family>/) active = ""
+        if (/<\\/family>/) active = ""
         next
       }
       if (active != "") {
         print
-        if (/<\/family>/) active = ""
+        if (/<\\/family>/) active = ""
       }
     }
     END {
@@ -58,10 +58,7 @@ fi
 
 echo ""
 echo "XML configs referencing InterVariable:"
-for x in \
-  /system/etc/font_fallback.xml \
-  /system/etc/fonts.xml \
-  /product/etc/fonts_customization.xml; do
+for x in /system/etc/font_fallback.xml /system/etc/fonts.xml /product/etc/fonts_customization.xml; do
   if [ -f "$x" ]; then
     cnt=$(grep -c 'InterVariable' "$x" 2>/dev/null) || true
     [ -n "$cnt" ] || cnt=0
